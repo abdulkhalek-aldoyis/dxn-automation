@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام أتمتة التسويق الشبكي - DXN السفير الملكي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #006838;
+            --gold: #C5A55A;
+            --light-gold: #E8D5B7;
+            --dark-bg: #0a0e27;
+            --card-bg: #1a1f3a;
+            --text-light: #e0e0e0;
+            --text-dark: #ffffff;
+            --accent: #00d4ff;
+            --success: #00c853;
+            --warning: #ffa500;
+            --danger: #ff4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Arabic Typesetting';
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============ رأس الصفحة ============ */
+        .header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #004d2b 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 104, 56, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-green);
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(197, 165, 90, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.2rem;
+        }
+
+        .brand-text p {
+            font-size: 0.9rem;
+            color: var(--light-gold);
+            font-style: italic;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tabs button {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border: 2px solid transparent;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-tabs button:hover,
+        .nav-tabs button.active {
+            background: var(--gold);
+            color: var(--primary-green);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(197, 165, 90, 0.3);
+        }
+
+        /* ============ المحتوى الرئيسي ============ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ لوحة التحكم ============ */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(197, 165, 90, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(197, 165, 90, 0.2);
+            border-color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            color: var(--success);
+        }
+
+        /* ============ الرتبة والشارة ============ */
+        .rank-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8941f 100%);
+            color: var(--primary-green);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(197, 165, 90, 0.3);
+            margin: 1rem 0;
+        }
+
+        /* ============ كتالوج المنتجات ============ */
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-filter input,
+        .search-filter select {
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--gold);
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-filter input:focus,
+        .search-filter select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .search-filter input::placeholder {
+            color: var(--text-light);
+            opacity: 0.6;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(197, 165, 90, 0.2);
+            border-color: var(--accent);
+        }
+
+        .product-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #004d2b 100%);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--light-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(197, 165, 90, 0.2);
+        }
+
+        .product-info-item {
+            text-align: center;
+        }
+
+        .product-info-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-info-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8941f 100%);
+            color: var(--primary-green);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(197, 165, 90, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--dark-bg);
+        }
+
+        /* ============ حاسبة الأرباح ============ */
+        .calculator-container {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calculator-section {
+            margin-bottom: 2rem;
+        }
+
+        .calculator-section h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--gold);
+            background: var(--dark-bg);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .calculator-result {
+            background: rgba(0, 104, 56, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+            margin-top: 1.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+            border-top: 2px solid var(--gold);
+            padding-top: 1rem;
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        /* ============ شجرة الفريق ============ */
+        .team-tree {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(197, 165, 90, 0.2);
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .member-rank {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .member-stats {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .member-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-stat-label {
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .member-stat-value {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small-primary {
+            background: var(--gold);
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .btn-small-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(197, 165, 90, 0.3);
+        }
+
+        .btn-small-secondary {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        /* ============ الرتب والمتطلبات ============ */
+        .ranks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .rank-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(197, 165, 90, 0.2);
+        }
+
+        .rank-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .rank-code {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .rank-requirements {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 104, 56, 0.1);
+            border-radius: 8px;
+            border-right: 3px solid var(--gold);
+        }
+
+        .rank-benefits {
+            font-size: 0.85rem;
+            color: var(--success);
+        }
+
+        /* ============ المثلث الذهبي ============ */
+        .golden-triangle {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .triangle-title {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(197, 165, 90, 0.3);
+        }
+
+        .triangle-items {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .triangle-item {
+            flex: 1;
+            min-width: 150px;
+            padding: 1.5rem;
+            background: rgba(0, 104, 56, 0.2);
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+        }
+
+        .triangle-item-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .triangle-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .triangle-benefits {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--accent);
+            text-align: right;
+        }
+
+        .triangle-benefits h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .triangle-benefits ul {
+            list-style: none;
+            text-align: right;
+        }
+
+        .triangle-benefits li {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            padding-right: 1rem;
+            position: relative;
+        }
+
+        .triangle-benefits li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* ============ الرسائل التسويقية ============ */
+        .messages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(197, 165, 90, 0.2);
+        }
+
+        .message-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .message-content {
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            min-height: 120px;
+            border-right: 3px solid var(--gold);
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-copy {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--gold);
+            color: var(--primary-green);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(197, 165, 90, 0.3);
+        }
+
+        .btn-copy.copied {
+            background: var(--success);
+            color: white;
+        }
+
+        /* ============ التقارير ============ */
+        .reports-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .report-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+        }
+
+        .report-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .report-content {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .report-content strong {
+            color: var(--accent);
+        }
+
+        /* ============ التذكيرات ============ */
+        .reminders-container {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #252d4a 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--warning);
+            margin-bottom: 2rem;
+        }
+
+        .reminder-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 165, 0, 0.1);
+            border-radius: 8px;
+            border-right: 3px solid var(--warning);
+        }
+
+        .reminder-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .reminder-icon {
+            font-size: 1.5rem;
+            color: var(--warning);
+        }
+
+        .reminder-content {
+            flex: 1;
+        }
+
+        .reminder-title {
+            font-weight: bold;
+            color: var(--warning);
+            margin-bottom: 0.3rem;
+        }
+
+        .reminder-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ============ الفوتر ============ */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #004d2b 100%);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer p {
+            color: var(--light-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        /* ============ الاستجابة للأجهزة المختلفة ============ */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .brand-text h1 {
+                font-size: 1.3rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ranks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .triangle-items {
+                flex-direction: column;
+            }
+
+            .team-member {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .member-actions {
+                width: 100%;
+            }
+
+            .btn-small {
+                flex: 1;
+            }
+        }
+
+        /* ============ تأثيرات إضافية ============ */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .glow {
+            text-shadow: 0 0 10px var(--gold), 0 0 20px rgba(197, 165, 90, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ الرأس ============ -->
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">DXN</div>
+            <div class="brand-text">
+                <h1>نظام الأتمتة الملكي</h1>
+                <p>One World One Market</p>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="dashboard">لوحة التحكم</button>
+            <button class="nav-btn" data-tab="products">المنتجات</button>
+            <button class="nav-btn" data-tab="calculator">حاسبة الأرباح</button>
+            <button class="nav-btn" data-tab="team">الفريق</button>
+            <button class="nav-btn" data-tab="ranks">الرتب</button>
+            <button class="nav-btn" data-tab="triangle">المثلث الذهبي</button>
+            <button class="nav-btn" data-tab="messages">الرسائل</button>
+            <button class="nav-btn" data-tab="reports">التقارير</button>
+            <button class="nav-btn" data-tab="leads">متابعة العملاء</button>
+            <button class="nav-btn" data-tab="settings">الإعدادات</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- ============ لوحة التحكم ============ -->
+        <section id="dashboard" class="section active">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">لوحة التحكم</h2>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-label">النقاط الشخصية (PPV)</div>
+                    <div class="stat-value" id="ppv">2,450</div>
+                    <div class="stat-change">↑ 350 هذا الشهر</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">النقاط الجماعية (PGPV)</div>
+                    <div class="stat-value" id="pgpv">15,800</div>
+                    <div class="stat-change">↑ 2,100 هذا الشهر</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">الأرباح الشهرية</div>
+                    <div class="stat-value" id="monthly-income">4,250 ر.س</div>
+                    <div class="stat-change">↑ 12% عن الشهر الماضي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">عدد الأعضاء المباشرين</div>
+                    <div class="stat-value" id="direct-members">28</div>
+                    <div class="stat-change">↑ 5 أعضاء جدد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">عدد الأعضاء الكلي</div>
+                    <div class="stat-value" id="total-members">156</div>
+                    <div class="stat-change">↑ 23 عضو جديد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">الرتبة الحالية</div>
+                    <div class="stat-value" style="color: var(--accent); font-size: 1.8rem;">SD</div>
+                    <div class="stat-change">نجم ماسي</div>
+                </div>
+            </div>
+
+            <div class="rank-badge">🏆 السفير الملكي - Crown Ambassador</div>
+
+            <div class="reminders-container">
+                <h3 style="color: var(--gold); margin-bottom: 1rem;">التذكيرات المهمة</h3>
+                <div class="reminder-item">
+                    <div class="reminder-icon">📌</div>
+                    <div class="reminder-content">
+                        <div class="reminder-title">متطلبات الرتبة القادمة</div>
+                        <div class="reminder-text">تحتاج إلى 2 نجم ماسي إضافي للوصول إلى رتبة النجم الماسي الأقدم (SSD)</div>
+                    </div>
+                </div>
+                <div class="reminder-item">
+                    <div class="reminder-icon">📅</div>
+                    <div class="reminder-content">
+                        <div class="reminder-title">موعد مكافأة السفر</div>
+                        <div class="reminder-text">تاريخ الاستحقاق: 15 مايو 2026 - تأكد من الحفاظ على متطلبات الرتبة</div>
+                    </div>
+                </div>
+                <div class="reminder-item">
+                    <div class="reminder-icon">💼</div>
+                    <div class="reminder-content">
+                        <div class="reminder-title">اجتماع الفريق</div>
+                        <div class="reminder-text">الاجتماع الأسبوعي يوم الخميس الساعة 8 مساءً - لا تنسَ حضوره</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ المنتجات ============ -->
+        <section id="products" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">كتالوج المنتجات</h2>
+            
+            <div class="search-filter">
+                <input type="text" id="productSearch" placeholder="ابحث عن منتج...">
+                <select id="categoryFilter">
+                    <option value="">جميع الفئات</option>
+                    <option value="مكملات">مكملات غذائية</option>
+                    <option value="أغذية">أغذية ومشروبات</option>
+                    <option value="عناية">عناية شخصية</option>
+                </select>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- سيتم ملء المنتجات بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- ============ حاسبة الأرباح ============ -->
+        <section id="calculator" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">حاسبة الأرباح</h2>
+            
+            <div class="calculator-container">
+                <div class="calculator-section">
+                    <h3>المبيعات الشخصية</h3>
+                    <div class="input-group">
+                        <label>قيمة المبيعات الشخصية (ريال سعودي)</label>
+                        <input type="number" id="personalSales" placeholder="0" value="5000">
+                    </div>
+                    <div class="input-group">
+                        <label>نسبة الربح من التجزئة (%)</label>
+                        <input type="number" id="retailProfit" placeholder="0" value="20" min="15" max="25">
+                    </div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3>المبيعات الجماعية</h3>
+                    <div class="input-group">
+                        <label>إجمالي مبيعات الفريق (ريال سعودي)</label>
+                        <input type="number" id="groupSales" placeholder="0" value="50000">
+                    </div>
+                    <div class="input-group">
+                        <label>نسبة علاوة المجموعة (%)</label>
+                        <input type="number" id="groupBonus" placeholder="0" value="12" min="6" max="21">
+                    </div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3>الحوافز الإضافية</h3>
+                    <div class="input-group">
+                        <label>علاوة القيادة (ريال سعودي)</label>
+                        <input type="number" id="leadershipBonus" placeholder="0" value="2000">
+                    </div>
+                    <div class="input-group">
+                        <label>حافز السفر (ريال سعودي)</label>
+                        <input type="number" id="travelIncentive" placeholder="0" value="500">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="calculateIncome()" style="width: 100%; padding: 1rem; font-size: 1.1rem;">حساب الأرباح</button>
+
+                <div class="calculator-result" id="calculatorResult" style="display: none;">
+                    <div class="result-item">
+                        <span>ربح التجزئة</span>
+                        <span id="retailProfitResult">0 ر.س</span>
+                    </div>
+                    <div class="result-item">
+                        <span>علاوة المجموعة</span>
+                        <span id="groupBonusResult">0 ر.س</span>
+                    </div>
+                    <div class="result-item">
+                        <span>علاوة القيادة</span>
+                        <span id="leadershipBonusResult">0 ر.س</span>
+                    </div>
+                    <div class="result-item">
+                        <span>حافز السفر</span>
+                        <span id="travelIncentiveResult">0 ر.س</span>
+                    </div>
+                    <div class="result-item">
+                        <span>إجمالي الأرباح الشهرية</span>
+                        <span id="totalIncomeResult">0 ر.س</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ الفريق ============ -->
+        <section id="team" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">إدارة الفريق</h2>
+            
+            <div style="margin-bottom: 2rem;">
+                <button class="btn btn-primary" onclick="addTeamMember()" style="padding: 1rem 2rem; font-size: 1rem;">+ إضافة عضو جديد</button>
+            </div>
+
+            <div class="team-tree" id="teamTree">
+                <!-- سيتم ملء الفريق بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- ============ الرتب ============ -->
+        <section id="ranks" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">خطة الرتب والعمولات</h2>
+            
+            <div class="ranks-grid" id="ranksGrid">
+                <!-- سيتم ملء الرتب بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- ============ المثلث الذهبي ============ -->
+        <section id="triangle" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">المثلث الذهبي</h2>
+            
+            <div class="golden-triangle">
+                <div class="triangle-title">🔺 المثلث الذهبي 🔺</div>
+                <p style="color: var(--text-light); margin-bottom: 1.5rem; font-size: 1.1rem;">الأساس الذي يبني عليه النجاح في DXN</p>
+                
+                <div class="triangle-items">
+                    <div class="triangle-item">
+                        <div class="triangle-item-name">RG (ريشي)</div>
+                        <div class="triangle-item-desc">فطر الريشي - تعزيز المناعة وتقوية الجسم</div>
+                    </div>
+                    <div class="triangle-item">
+                        <div class="triangle-item-name">GL (جانوديرما)</div>
+                        <div class="triangle-item-desc">فطر جانوديرما - تنقية الدم والكبد</div>
+                    </div>
+                    <div class="triangle-item">
+                        <div class="triangle-item-name">Spirulina</div>
+                        <div class="triangle-item-desc">الطحالب الخضراء - توازن الجسم وطرد السموم</div>
+                    </div>
+                </div>
+
+                <div class="triangle-benefits">
+                    <h4>🌟 فوائد المثلث الذهبي:</h4>
+                    <ul>
+                        <li>تعزيز المناعة والصحة العامة</li>
+                        <li>تنقية الجسم من السموم</li>
+                        <li>زيادة الطاقة والحيوية</li>
+                        <li>توازن الأحماض والقواعد في الجسم</li>
+                        <li>دعم صحة الكبد والكلى</li>
+                        <li>تحسين الهضم والامتصاص</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ الرسائل التسويقية ============ -->
+        <section id="messages" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">الرسائل التسويقية الجاهزة</h2>
+            
+            <div class="messages-container" id="messagesContainer">
+                <!-- سيتم ملء الرسائل بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- ============ متابعة العملاء المحتملين ============ -->
+        <section id="leads" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">متابعة العملاء المحتملين</h2>
+            
+            <div style="margin-bottom: 2rem;">
+                <button class="btn btn-primary" onclick="showAddLeadForm()" style="padding: 1rem 2rem; font-size: 1rem;">+ إضافة عميل محتمل</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-label">إجمالي العملاء المحتملين</div>
+                    <div class="stat-value" id="totalLeads">24</div>
+                    <div class="stat-change">↑ 5 جدد هذا الأسبوع</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">العملاء المتابعين</div>
+                    <div class="stat-value" id="followUpLeads">12</div>
+                    <div class="stat-change">بحاجة متابعة اليوم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">معدل التحويل</div>
+                    <div class="stat-value" id="conversionRate">42%</div>
+                    <div class="stat-change">↑ 8% عن الشهر الماضي</div>
+                </div>
+            </div>
+
+            <div id="leadsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+                <!-- سيتم ملء العملاء بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- ============ التقارير ============ -->
+        <section id="reports" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">التقارير والإحصائيات</h2>
+            
+            <div class="reports-container">
+                <div class="report-card">
+                    <div class="report-title">📊 تقرير المبيعات الشهري</div>
+                    <div class="report-content">
+                        <p><strong>إجمالي المبيعات:</strong> 55,250 ر.س</p>
+                        <p><strong>النمو مقارنة بالشهر الماضي:</strong> +18%</p>
+                        <p><strong>أفضل منتج:</strong> فطر الريشي (RG)</p>
+                        <p><strong>عدد الطلبيات:</strong> 145 طلب</p>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-title">👥 تقرير الفريق</div>
+                    <div class="report-content">
+                        <p><strong>إجمالي الأعضاء:</strong> 156 عضو</p>
+                        <p><strong>الأعضاء النشطين:</strong> 128 عضو (82%)</p>
+                        <p><strong>الأعضاء الجدد:</strong> 23 عضو هذا الشهر</p>
+                        <p><strong>معدل الاحتفاظ:</strong> 91%</p>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-title">💰 تقرير الأرباح</div>
+                    <div class="report-content">
+                        <p><strong>إجمالي الأرباح:</strong> 12,450 ر.س</p>
+                        <p><strong>ربح التجزئة:</strong> 4,250 ر.س</p>
+                        <p><strong>علاوات المجموعة:</strong> 5,800 ر.س</p>
+                        <p><strong>الحوافز الأخرى:</strong> 2,400 ر.س</p>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-title">🎯 أهداف الشهر القادم</div>
+                    <div class="report-content">
+                        <p><strong>هدف المبيعات:</strong> 65,000 ر.س</p>
+                        <p><strong>هدف الأعضاء الجدد:</strong> 15 عضو</p>
+                        <p><strong>هدف الأرباح:</strong> 15,000 ر.س</p>
+                        <p><strong>هدف النشاط:</strong> 85% من الفريق نشط</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ الإعدادات ============ -->
+        <section id="settings" class="section">
+            <h2 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">الإعدادات والتفضيلات</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                <div class="calculator-container">
+                    <h3 style="color: var(--gold); margin-bottom: 1rem;">بيانات الملف الشخصي</h3>
+                    <div class="input-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" value="محمد أحمد السفير" placeholder="الاسم">
+                    </div>
+                    <div class="input-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" value="+966501234567" placeholder="رقم الهاتف">
+                    </div>
+                    <div class="input-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" value="ambassador@dxn.com" placeholder="البريد الإلكتروني">
+                    </div>
+                    <div class="input-group">
+                        <label>رقم المعرف</label>
+                        <input type="text" value="DXN-SA-2024-001" placeholder="رقم المعرف">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; padding: 1rem;">حفظ التغييرات</button>
+                </div>
+
+                <div class="calculator-container">
+                    <h3 style="color: var(--gold); margin-bottom: 1rem;">إعدادات الإخطارات</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                            <input type="checkbox" checked style="width: 20px; height: 20px;">
+                            <span>إخطارات المبيعات</span>
+                        </label>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                            <input type="checkbox" checked style="width: 20px; height: 20px;">
+                            <span>إخطارات أعضاء الفريق</span>
+                        </label>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                            <input type="checkbox" checked style="width: 20px; height: 20px;">
+                            <span>إخطارات الحوافز والمكافآت</span>
+                        </label>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                            <input type="checkbox" style="width: 20px; height: 20px;">
+                            <span>إخطارات البريد الإلكتروني</span>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; padding: 1rem;">حفظ الإخطارات</button>
+                </div>
+
+                <div class="calculator-container">
+                    <h3 style="color: var(--gold); margin-bottom: 1rem;">إعدادات النظام</h3>
+                    <div class="input-group">
+                        <label>اللغة</label>
+                        <select style="width: 100%; padding: 0.8rem; border: 2px solid var(--gold); background: var(--dark-bg); color: var(--text-light); border-radius: 8px;">
+                            <option>العربية (RTL)</option>
+                            <option>English (LTR)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>المنطقة الزمنية</label>
+                        <select style="width: 100%; padding: 0.8rem; border: 2px solid var(--gold); background: var(--dark-bg); color: var(--text-light); border-radius: 8px;">
+                            <option>GMT+3 (السعودية)</option>
+                            <option>GMT+2 (مصر)</option>
+                            <option>GMT+1 (المغرب)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>العملة</label>
+                        <select style="width: 100%; padding: 0.8rem; border: 2px solid var(--gold); background: var(--dark-bg); color: var(--text-light); border-radius: 8px;">
+                            <option>ريال سعودي (ر.س)</option>
+                            <option>جنيه مصري (£)</option>
+                            <option>درهم إماراتي (د.إ)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; padding: 1rem;">حفظ الإعدادات</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============ الفوتر ============ -->
+    <footer class="footer">
+        <p>© 2026 نظام أتمتة التسويق الشبكي - DXN</p>
+        <p>جميع الحقوق محفوظة</p>
+        <div class="footer-tagline">🌍 One World One Market 🌍</div>
+    </footer>
+
+    <script>
+        // ============ البيانات ============
+        const products = [
+            { name: 'فطر الريشي (RG)', category: 'مكملات', price: 190, pv: 70, desc: 'تعزيز المناعة والصحة العامة' },
+            { name: 'فطر جانوديرما (GL)', category: 'مكملات', price: 160, pv: 60, desc: 'تنقية الدم والكبد' },
+            { name: 'سبيرولينا (500 حبة)', category: 'مكملات', price: 220, pv: 70, desc: 'توازن الجسم وطرد السموم' },
+            { name: 'عرف الأسد', category: 'مكملات', price: 90, pv: 25, desc: 'دعم الصحة العقلية والتركيز' },
+            { name: 'كورديسيبس', category: 'مكملات', price: 180, pv: 60, desc: 'زيادة الطاقة والحيوية' },
+            { name: 'قهوة لينجزي 3 في 1', category: 'أغذية', price: 45, pv: 11, desc: 'قهوة صحية غنية بالفوائد' },
+            { name: 'كاكاو كوكوزي', category: 'أغذية', price: 55, pv: 13, desc: 'كاكاو طبيعي غني بالمعادن' },
+            { name: 'عصير مورينزي', category: 'أغذية', price: 50, pv: 12, desc: 'عصير طبيعي من أوراق المورينجا' },
+            { name: 'معجون أسنان جانوزي', category: 'عناية', price: 25, pv: 6, desc: 'معجون أسنان طبيعي آمن' },
+            { name: 'صابون جانوزي', category: 'عناية', price: 15, pv: 3, desc: 'صابون طبيعي للعناية بالجلد' },
+            { name: 'شامبو جانوزي', category: 'عناية', price: 30, pv: 8, desc: 'شامبو طبيعي لصحة الشعر' },
+            { name: 'بيتزا الصحة', category: 'أغذية', price: 35, pv: 9, desc: 'وجبة صحية متوازنة' },
+        ];
+
+        const ranks = [
+            { title: 'موزع', code: 'MEM', req: '100 - 4499 PV تراكمي', benefits: 'الحصول على خصم 15% على المنتجات' },
+            { title: 'وكيل نجم', code: 'SA', req: '4500 PV تراكمي', benefits: 'خصم 25% + بدء تلقي العمولات' },
+            { title: 'نجم ياقوتي', code: 'SR', req: '3 وكلاء نجوم في خطوط مختلفة', benefits: 'علاوة مجموعة 6% + مكافآت إضافية' },
+            { title: 'نجم ماسي', code: 'SD', req: '6 وكلاء نجوم في خطوط مختلفة', benefits: 'علاوة مجموعة 12% + حافز قيادة' },
+            { title: 'نجم ماسي أقدم', code: 'SSD', req: '2 نجم ماسي في خطوط مختلفة', benefits: 'علاوة مجموعة 15% + مكافآت سفر' },
+            { title: 'سفير ملكي', code: 'CA', req: '20 نجم ماسي في خطوط مختلفة', benefits: 'علاوة مجموعة 21% + جميع الحوافز' },
+        ];
+
+        const messages = [
+            { title: 'رسالة الترحيب', content: 'السلام عليكم ورحمة الله وبركاته! أهلاً بك في عائلة DXN الكبيرة. أنا سفير ملكي في DXN وأتطلع للعمل معك لتحقيق النجاح والازدهار معاً. 🌟' },
+            { title: 'رسالة المنتجات', content: 'منتجات DXN الطبيعية 100% تغير حياتك! من المكملات الغذائية إلى العناية الشخصية، كل منتج مصنوع بعناية فائقة. جرب المثلث الذهبي (RG + GL + Spirulina) اليوم! 💚' },
+            { title: 'رسالة الفرصة', content: 'هل تبحث عن فرصة عمل من المنزل؟ DXN توفر لك فرصة ذهبية لبناء دخل إضافي مع مرونة كاملة. انضم الآن وابدأ رحلتك نحو الحرية المالية! 💰' },
+            { title: 'رسالة التحفيز', content: 'كل يوم هو فرصة جديدة للنمو والتطور! في DXN، نؤمن بقوة العمل الجماعي والدعم المتبادل. معاً سنصل إلى القمة! 🚀' },
+            { title: 'رسالة الشهادة', content: 'شهادة حقيقية: لقد غيرت DXN حياتي تماماً! من دخل إضافي إلى بناء فريق قوي، كل شيء ممكن هنا. إذا استطعت أنا، فأنت أيضاً تستطيع! ✨' },
+            { title: 'رسالة الدعوة', content: 'دعني أدعوك لحضور ندوة تدريبية مجانية عن خطة DXN التسويقية. ستتعرف على كيفية تحقيق أرباح حقيقية وبناء فريق ناجح. لا تفوت هذه الفرصة! 📅' },
+        ];
+
+        const teamMembers = [
+            { name: 'أحمد محمد', rank: 'نجم ماسي (SD)', ppv: 1200, pgpv: 8500, members: 12 },
+            { name: 'فاطمة علي', rank: 'نجم ياقوتي (SR)', ppv: 800, pgpv: 5200, members: 8 },
+            { name: 'محمود حسن', rank: 'وكيل نجم (SA)', ppv: 600, pgpv: 3100, members: 5 },
+            { name: 'سارة خالد', rank: 'وكيل نجم (SA)', ppv: 550, pgpv: 2800, members: 4 },
+            { name: 'علي إبراهيم', rank: 'موزع (MEM)', ppv: 300, pgpv: 1500, members: 2 },
+        ];
+
+        const leads = [
+            { id: 1, name: 'خالد محمود', phone: '0501234567', status: 'جديد', date: '2026-04-25', notes: 'مهتم بالمنتجات الصحية' },
+            { id: 2, name: 'نور أحمد', phone: '0502345678', status: 'متابع', date: '2026-04-24', notes: 'بحاجة لشرح أكثر' },
+            { id: 3, name: 'سامي علي', phone: '0503456789', status: 'مهتم', date: '2026-04-23', notes: 'طلب معلومات عن الأسعار' },
+            { id: 4, name: 'ليلى محمد', phone: '0504567890', status: 'متحول', date: '2026-04-22', notes: 'اشترى المثلث الذهبي' },
+            { id: 5, name: 'عمر حسن', phone: '0505678901', status: 'جديد', date: '2026-04-25', notes: 'مهتم بفرصة العمل' },
+        ];
+
+        // ============ الدوال ============
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-category">${p.category}</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-info">
+                            <div class="product-info-item">
+                                <div class="product-info-label">السعر</div>
+                                <div class="product-info-value">${p.price} ر.س</div>
+                            </div>
+                            <div class="product-info-item">
+                                <div class="product-info-label">النقاط</div>
+                                <div class="product-info-value">${p.pv}</div>
+                            </div>
+                        </div>
+                        <div class="product-description">${p.desc}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">إضافة للسلة</button>
+                            <button class="btn btn-secondary">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRanks() {
+            const grid = document.getElementById('ranksGrid');
+            grid.innerHTML = ranks.map(r => `
+                <div class="rank-card">
+                    <div class="rank-title">${r.title}</div>
+                    <div class="rank-code">${r.code}</div>
+                    <div class="rank-requirements"><strong>المتطلبات:</strong><br>${r.req}</div>
+                    <div class="rank-benefits"><strong>الفوائد:</strong><br>${r.benefits}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = messages.map((m, i) => `
+                <div class="message-card">
+                    <div class="message-title">${m.title}</div>
+                    <div class="message-content">${m.content}</div>
+                    <div class="message-actions">
+                        <button class="btn-copy" onclick="copyMessage(${i})">📋 نسخ الرسالة</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTeam() {
+            const tree = document.getElementById('teamTree');
+            tree.innerHTML = teamMembers.map(m => `
+                <div class="team-member">
+                    <div class="member-info">
+                        <div class="member-name">${m.name}</div>
+                        <div class="member-rank">${m.rank}</div>
+                        <div class="member-stats">
+                            <div class="member-stat">
+                                <div class="member-stat-label">PPV</div>
+                                <div class="member-stat-value">${m.ppv}</div>
+                            </div>
+                            <div class="member-stat">
+                                <div class="member-stat-label">PGPV</div>
+                                <div class="member-stat-value">${m.pgpv}</div>
+                            </div>
+                            <div class="member-stat">
+                                <div class="member-stat-label">الأعضاء</div>
+                                <div class="member-stat-value">${m.members}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-actions">
+                        <button class="btn-small btn-small-primary">تفاصيل</button>
+                        <button class="btn-small btn-small-secondary">رسالة</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function calculateIncome() {
+            const personal = parseFloat(document.getElementById('personalSales').value) || 0;
+            const retail = parseFloat(document.getElementById('retailProfit').value) || 0;
+            const group = parseFloat(document.getElementById('groupSales').value) || 0;
+            const bonus = parseFloat(document.getElementById('groupBonus').value) || 0;
+            const leadership = parseFloat(document.getElementById('leadershipBonus').value) || 0;
+            const travel = parseFloat(document.getElementById('travelIncentive').value) || 0;
+
+            const retailProfitAmount = (personal * retail) / 100;
+            const groupBonusAmount = (group * bonus) / 100;
+            const totalIncome = retailProfitAmount + groupBonusAmount + leadership + travel;
+
+            document.getElementById('retailProfitResult').textContent = retailProfitAmount.toFixed(2) + ' ر.س';
+            document.getElementById('groupBonusResult').textContent = groupBonusAmount.toFixed(2) + ' ر.س';
+            document.getElementById('leadershipBonusResult').textContent = leadership.toFixed(2) + ' ر.س';
+            document.getElementById('travelIncentiveResult').textContent = travel.toFixed(2) + ' ر.س';
+            document.getElementById('totalIncomeResult').textContent = totalIncome.toFixed(2) + ' ر.س';
+            document.getElementById('calculatorResult').style.display = 'block';
+        }
+
+        function copyMessage(index) {
+            const message = messages[index].content;
+            navigator.clipboard.writeText(message).then(() => {
+                const btn = event.target;
+                btn.textContent = '✓ تم النسخ';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 نسخ الرسالة';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function addTeamMember() {
+            alert('سيتم إضافة نموذج لإضافة عضو جديد قريباً');
+        }
+
+        function renderLeads() {
+            const container = document.getElementById('leadsContainer');
+            container.innerHTML = leads.map(l => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">${l.name}</div>
+                        <div class="product-category">${l.phone}</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-info">
+                            <div class="product-info-item">
+                                <div class="product-info-label">الحالة</div>
+                                <div class="product-info-value" style="font-size: 1rem; color: var(--accent);">${l.status}</div>
+                            </div>
+                            <div class="product-info-item">
+                                <div class="product-info-label">التاريخ</div>
+                                <div class="product-info-value" style="font-size: 0.9rem;">${l.date}</div>
+                            </div>
+                        </div>
+                        <div class="product-description"><strong>ملاحظات:</strong> ${l.notes}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="updateLeadStatus(${l.id})">متابعة</button>
+                            <button class="btn btn-secondary" onclick="sendLeadMessage(${l.id})">رسالة</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showAddLeadForm() {
+            alert('سيتم إضافة نموذج لإضافة عميل محتمل جديد قريباً');
+        }
+
+        function updateLeadStatus(id) {
+            alert('تم تحديث حالة العميل المحتمل #' + id);
+        }
+
+        function sendLeadMessage(id) {
+            alert('سيتم إرسال رسالة للعميل المحتمل #' + id);
+        }
+
+        // ============ التنقل بين الأقسام ============
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // ============ البحث والتصفية ============
+        document.getElementById('productSearch').addEventListener('input', function() {
+            const search = this.value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            
+            const filtered = products.filter(p => 
+                (p.name.includes(search) || p.desc.includes(search)) &&
+                (category === '' || p.category === category)
+            );
+            
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-category">${p.category}</div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-info">
+                            <div class="product-info-item">
+                                <div class="product-info-label">السعر</div>
+                                <div class="product-info-value">${p.price} ر.س</div>
+                            </div>
+                            <div class="product-info-item">
+                                <div class="product-info-label">النقاط</div>
+                                <div class="product-info-value">${p.pv}</div>
+                            </div>
+                        </div>
+                        <div class="product-description">${p.desc}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">إضافة للسلة</button>
+                            <button class="btn btn-secondary">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        });
+
+        document.getElementById('categoryFilter').addEventListener('change', function() {
+            document.getElementById('productSearch').dispatchEvent(new Event('input'));
+        });
+
+        // ============ التهيئة ============
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            renderRanks();
+            renderMessages();
+            renderTeam();
+            renderLeads();
+        });
+    </script>
+</body>
+</html>
